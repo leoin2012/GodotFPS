@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://player_scene"]
+
+[ext_resource type="Script" path="res://scripts/fps_player.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/rifle.tscn" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.34
+height = 1.92
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.34
+height = 1.92
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1")
+base_fov = 84.0
+move_fov_bonus = 2.5
+weapon_sway_amount = 0.85
+weapon_bob_amount = 0.04
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="BodyPreview" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+current = true
+fov = 84.0
+
+[node name="WeaponMount" type="Node3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0.2, -0.2, -0.36)
+
+[node name="Rifle" parent="CameraPivot/Camera3D/WeaponMount" instance=ExtResource("2")]

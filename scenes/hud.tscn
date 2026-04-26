@@ -1,0 +1,86 @@
+[gd_scene load_steps=5 format=3 uid="uid://hud_scene"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.02, 0.025, 0.03, 0.58)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_ammo"]
+font_size = 30
+font_color = Color(1, 1, 1, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 0.7)
+
+[sub_resource type="LabelSettings" id="LabelSettings_small"]
+font_size = 16
+font_color = Color(0.38, 1, 0.28, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 0.7)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="AmmoPanel" type="PanelContainer" parent="."]
+offset_left = 24.0
+offset_top = 590.0
+offset_right = 218.0
+offset_bottom = 696.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AmmoPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="WeaponName" type="Label" parent="AmmoPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+text = "LOW POLY RIFLE"
+label_settings = SubResource("LabelSettings_small")
+
+[node name="AmmoLabel" type="Label" parent="AmmoPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+text = "30 / 30"
+label_settings = SubResource("LabelSettings_ammo")
+
+[node name="HealthLabel" type="Label" parent="AmmoPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+text = "生命  100%"
+label_settings = SubResource("LabelSettings_small")
+
+[node name="DebugLabel" type="Label" parent="."]
+mouse_filter = 2
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 600.0
+offset_bottom = 120.0
+text = "DEBUG"
+label_settings = SubResource("LabelSettings_small")
+
+[node name="Crosshair" type="Label" parent="."]
+mouse_filter = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -18.0
+offset_right = 14.0
+offset_bottom = 18.0
+text = "◇"
+horizontal_alignment = 1
+vertical_alignment = 1
+label_settings = SubResource("LabelSettings_ammo")
